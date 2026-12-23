@@ -1,70 +1,88 @@
-# Getting Started with Create React App
+# SHOPPER — React clothing storefront
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A frontend portfolio project that extends the original SHOPPER e-commerce application into a complete **demo shopping journey**. It keeps the original React/JavaScript stack and product images, with a revised responsive interface and functional browsing, bag, and checkout interactions.
 
-## Available Scripts
+**This is a demo.** There is no backend, real authentication, payment processing, fulfilment, or inventory service. Product names, prices, and shipping rules are sample data. Several original products share the same name. No actual purchase occurs.
 
-In the project directory, you can run:
+## Run locally
 
-### `npm start`
+Use Node.js 22 LTS or later with npm.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm ci
+npm start
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Open http://localhost:3000. Run these commands inside the folder containing `package.json`.
 
-### `npm test`
+```bash
+npm run test:logic
+npm test -- --watchAll=false
+npm run build
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+`test:logic` uses Node's built-in test runner and requires no installed packages. The React integration tests and build require `npm ci` to finish first. The production build is generated in `build/`.
 
-### `npm run build`
+## Features
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Responsive home page, product cards, and Women/Men/Kids collections.
+- Search by product name or category, with case-insensitive multiword matching.
+- Price filtering and ascending/descending price or alphabetical sorting.
+- Search, price and sorting reflected in the URL so results can be bookmarked.
+- “Show more” pagination in the all-products collection.
+- Product detail pages with a required size selection and quantity controls.
+- Separate bag lines for each product/size combination.
+- Add, increment, decrement, and remove bag items; live bag counter and totals.
+- Persistent bag using localStorage, including validation of saved data.
+- Graceful fallback when browser storage is corrupt or unavailable.
+- Demo shipping: $8 below a $150 subtotal, free from $150; USD throughout.
+- Native browser validation for checkout contact/address fields and the demo acknowledgement.
+- Demo order confirmation; bag clears after checkout.
+- The latest sample order survives refresh in the same tab via sessionStorage.
+- Checkout contact/address input is never stored or sent to a server.
+- Recovery pages for missing products and unknown routes.
+- Labelled form controls, radio-based size selection, keyboard focus styles, skip link, and status announcements.
+- No externally loaded fonts or new runtime dependencies.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The old nonfunctional signup screen has been replaced by a clear explanation of the demo. `/login` remains a compatibility route to that explanation. Account authentication is not claimed.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Stack
 
-### `npm run eject`
+React 19, JavaScript, React Router 7, Context API, plain CSS, and Create React App (`react-scripts`). The existing build tooling is retained to keep this upgrade focused.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Project map
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Location | Responsibility |
+| --- | --- |
+| `src/App.js` | Route declarations and page composition |
+| `src/components/Layout.jsx` | Navigation, search, footer, title updates, route focus |
+| `src/components/UI.jsx` | Shared icons, cards, quantity controls, order summary |
+| `src/pages/` | Home, catalogue, product, bag, checkout, confirmation, info and error pages |
+| `src/content/ShopContext.jsx` | Shared bag state and persistence |
+| `src/lib/shop.js` | Pure filtering, storage validation and money calculations |
+| `src/lib/catalog.js` | Collection labels and descriptions |
+| `src/component/Assets/all_product.js` | Original 36-product catalogue |
+| `src/App.css` / `src/index.css` | Responsive styling and base accessibility styles |
+| `tests/shop.test.mjs` | Dependency-free logic checks |
+| `src/App.test.js` | React integration tests |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Verification status for this delivery
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- **Passed:** 11 dependency-free tests covering invalid saved data, variant merging, quantity limits, shipping thresholds, money arithmetic, search, combined filters, sorting, and storage recovery.
+- **Passed:** JavaScript/JSX syntax parsing and relative import resolution across 20 source/test modules.
+- **Passed:** Direct package dependency declarations match the lockfile.
+- **Not run:** React integration suite, production build, and visual/browser checks. This workspace blocked npm dependency downloads (HTTP 403), and a usable browser executable was unavailable. Run the commands above locally before publishing or treating the project as release verified.
 
-## Learn More
+The integration suite covers size validation, saved bag interactions, missing products, catalogue controls and demo checkout with no retained contact details. These tests are supplied, not reported as passed.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Deployment
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Deploy only after local tests and the production build pass. Configure the host to serve `build/` and fall back to `index.html` for application routes. This archive contains `public/_redirects` for Netlify and `vercel.json` for Vercel. Hosting has not been performed or verified in this delivery. GitHub Pages would need an appropriate base URL and SPA fallback or a routing adjustment; simply pushing this source does not publish the app.
 
-### Code Splitting
+## Original assets and attribution
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The clothing images and product data are retained from the supplied E-COMMERCE repository. Their presence does not establish a licence to redistribute them. Retain any original creator/tutorial attribution and confirm image permissions before public use. There is no new licence claim in this update.
 
-### Analyzing the Bundle Size
+## Learning and CV use
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+See `LEARNING_GUIDE.md` to understand the flow and make further changes. Describe work on a CV only after reviewing, running, and being able to explain it. Do not claim production payments, backend work, actual orders, or measured improvements that have not been demonstrated.
