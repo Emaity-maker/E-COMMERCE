@@ -1,36 +1,16 @@
-import Product from './pages/Product';
+import React from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { Header, Footer, RouteEffects } from './components/Layout';
+import Home from './pages/Home';
+import Catalog from './pages/Catalog';
+import ProductDetails from './pages/ProductDetails';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import Confirmation from './pages/Confirmation';
+import About from './pages/About';
+import NotFound from './pages/NotFound';
 import './App.css';
-import Navbar from './component/Navbar/Navbar';
-import Shop from './pages/Shop';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import ShopCategory from './pages/ShopCategory';
-import Cart from './pages/cart';
-import LoginSignup from './pages/loginSignup';
-import Footer from './component/Footer/Footer';
-import men_banner from './component/Assets/banner_mens.png'
-import women_banner from './component/Assets/banner_women.png'
-import kids_banner from './component/Assets/banner_kids.png'
-function App() {
 
-  return (
-    <div>
-    <BrowserRouter>
-    <Navbar />
-    <Routes>
-        <Route path='/' element={<Shop />} />
-        <Route path='/men' element={<ShopCategory banner ={men_banner} category="men" />} />
-        <Route path='/women' element={<ShopCategory banner ={women_banner} category="women" />} />
-        <Route path='/kids' element={<ShopCategory banner ={kids_banner} category="kids" />} />
-        <Route path='/product' element={<Product />} >
-          <Route path=':productId' element={<Product />} />     
-        </Route>    
-        <Route path='/cart' element={<Cart/>} />
-        <Route path='/login' element={<LoginSignup/>} />                   
-    </Routes>
-    <Footer/>
-</BrowserRouter>
-    </div>
-  );
+export default function App() {
+  return <BrowserRouter><RouteEffects/><Header/><main id="main" tabIndex="-1"><Routes><Route path="/" element={<Home/>}/><Route path="/shop" element={<Catalog/>}/>{['women', 'men', 'kids'].map((category) => <Route key={category} path={`/${category}`} element={<Catalog category={category}/>}/>)}<Route path="/product/:productId" element={<ProductDetails/>}/><Route path="/product" element={<NotFound product/>}/><Route path="/cart" element={<Cart/>}/><Route path="/checkout" element={<Checkout/>}/><Route path="/order-confirmation" element={<Confirmation/>}/><Route path="/about" element={<About/>}/><Route path="/login" element={<About/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></BrowserRouter>;
 }
-
-export default App;
